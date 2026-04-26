@@ -1,0 +1,218 @@
+# 🐙 GITHUB PROFILE FINDER - NOTES
+
+---
+
+1. PROJECT KA PURPOSE
+
+---
+
+Ye app GitHub user ka profile fetch karta hai aur show karta hai:
+
+* Profile image
+* Name
+* Bio
+* Followers / Following
+* Public repositories
+* Top repositories (stars ke base par)
+
+---
+
+2. API USE
+
+---
+
+API:
+https://api.github.com/users/
+
+Example:
+https://api.github.com/users/florinpop17
+
+→ Ye data deta hai user ka
+
+---
+
+3. HTML STRUCTURE
+
+---
+
+1. Form:
+
+   <form id="form">
+   → user input ke liye
+
+2. Input: <input id="search">
+   → username enter karne ke liye
+
+3. Main:
+
+   <main id="main">
+   → yahan result show hota hai
+
+---
+
+4. DOM SELECTION
+
+---
+
+const main = document.getElementById("main");
+const form = document.getElementById("form");
+const search = document.getElementById("search");
+
+→ HTML elements ko JS me use karna
+
+---
+
+5. DEFAULT USER LOAD
+
+---
+
+getUser("florinpop17");
+
+→ page load hote hi ek user show hota hai
+
+---
+
+6. getUser FUNCTION
+
+---
+
+async function getUser(username)
+
+Steps:
+
+1. fetch API call
+2. JSON me convert
+3. user card create
+4. repos fetch karna
+
+---
+
+7. FETCH API
+
+---
+
+const resp = await fetch(APIURL + username);
+
+→ server se data lana
+
+const respData = await resp.json();
+
+→ JSON ko JS object me convert karna
+
+---
+
+8. createUserCard FUNCTION
+
+---
+
+Ye function HTML generate karta hai:
+
+* avatar_url → profile image
+* name → user name
+* bio → description
+* followers
+* following
+* public_repos
+
+main.innerHTML = cardHTML;
+
+→ screen par show karta hai
+
+---
+
+9. getRepos FUNCTION
+
+---
+
+API:
+https://api.github.com/users/{username}/repos
+
+→ user ke repos lata hai
+
+---
+
+10. addReposToCard FUNCTION
+
+---
+
+Steps:
+
+1. repos ko sort karte hain:
+   highest stars pehle
+
+2. slice(0,10)
+   → top 10 repos
+
+3. loop (forEach)
+   → har repo ka link banate hain
+
+repoEl.href = repo.html_url
+
+→ click karne par repo open hota hai
+
+---
+
+11. SORTING LOGIC
+
+---
+
+repos.sort((a, b) =>
+b.stargazers_count - a.stargazers_count
+);
+
+→ jiske stars zyada wo pehle
+
+---
+
+12. EVENT HANDLING
+
+---
+
+form.addEventListener("submit", ...)
+
+→ user search kare to:
+
+1. page reload stop
+2. username lo
+3. getUser() call karo
+
+---
+
+13. IMPORTANT CONCEPTS
+
+---
+
+✔ API Integration
+✔ async/await
+✔ JSON handling
+✔ DOM manipulation
+✔ Dynamic HTML
+✔ Array methods (sort, slice, forEach)
+
+---
+
+14. FLOW
+
+---
+
+1. User username likhta hai
+2. Form submit hota hai
+3. API call hoti hai
+4. Profile data milta hai
+5. UI update hota hai
+6. Repos show hote hain
+
+---
+
+15. IMPROVEMENTS
+
+---
+
+* Error handling (user not found)
+* Loading spinner
+* Limit repos by language
+* Better UI (cards, animations)
+
+---
+
+## END OF NOTES
